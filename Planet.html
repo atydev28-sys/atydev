@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 Save Earth Mission</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.hero {
+    padding: 60px 20px;
+    background: radial-gradient(circle, #000, #0b3d1f);
+}
+
+.earth {
+    width: 140px;
+    height: 140px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg");
+    background-size: cover;
+    animation: spin 7s linear infinite;
+    box-shadow: 0 0 25px #00e676;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+button {
+    padding: 12px 20px;
+    margin: 8px;
+    border: none;
+    border-radius: 25px;
+    background: #00e676;
+    color: black;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+section { padding: 40px 20px; }
+
+.hidden { display: none; }
+
+.big { font-size: 20px; }
+
+.bar {
+    width: 85%;
+    height: 18px;
+    background: #333;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    transition: 0.4s;
+}
+
+.content {
+    text-align: left;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.certificate {
+    border: 2px solid #00e676;
+    padding: 20px;
+    margin: 20px auto;
+    width: 85%;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>🌍 EARTH EMERGENCY</h1>
+    <div class="earth"></div>
+    <p class="big">Interactive Climate Mission</p>
+    <button onclick="start()">START MISSION</button>
+</section>
+
+<!-- CONTENT -->
+<section>
+<div class="content">
+
+<h2>🌍 What is Global Warming?</h2>
+<p>
+Global warming is the increase in Earth's temperature due to human activities like pollution, deforestation, and burning fossil fuels.
+</p>
+
+<h2>⚠️ Why it Matters</h2>
+<p>
+It causes climate change, melting ice caps, rising sea levels, extreme weather, and harm to life on Earth.
+</p>
+
+<h2>🌱 What YOU Can Do</h2>
+<ul>
+<li>Plant trees 🌳</li>
+<li>Reduce plastic 🚫</li>
+<li>Save water 💧</li>
+<li>Use public transport 🚌</li>
+<li>Save electricity 💡</li>
+</ul>
+
+</div>
+</section>
+
+<!-- GAME -->
+<section id="step2" class="hidden">
+    <h2>🔥 Level 1: Actions</h2>
+
+    <button onclick="act(1)">🌳 Tree</button>
+    <button onclick="act(2)">🚫 Plastic</button>
+    <button onclick="act(3)">💧 Water</button>
+    <button onclick="act(4)">🚌 Transport</button>
+
+    <p id="msg" class="big"></p>
+
+    <div class="bar">
+        <div id="heat" class="fill" style="background: limegreen;"></div>
+    </div>
+    <p>🔥 Heat Level</p>
+
+    <div class="bar">
+        <div id="life" class="fill" style="background: green;"></div>
+    </div>
+    <p>🌿 Recovery Level</p>
+
+    <button onclick="next()">NEXT</button>
+</section>
+
+<!-- QUIZ -->
+<section id="step3" class="hidden">
+    <h2>🧠 Quiz</h2>
+
+    <p>Main cause of global warming?</p>
+
+    <button onclick="quiz(false)">Oxygen</button>
+    <button onclick="quiz(true)">Carbon Dioxide</button>
+    <button onclick="quiz(false)">Hydrogen</button>
+
+    <p id="quiz" class="big"></p>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+    <h2>🎮 Final Mission</h2>
+
+    <p>Restore Earth ❄️</p>
+
+    <h1 id="score">0</h1>
+    <button onclick="cool()">❄️ COOL EARTH</button>
+
+    <button onclick="finish()">FINISH MISSION</button>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="cert" class="hidden">
+    <h2>🏆 Certificate</h2>
+
+    <div class="certificate">
+        <h3>Planet Guardian Award</h3>
+        <p>This certifies successful completion of the mission.</p>
+        <p>STATUS: ACTIVE EARTH PROTECTOR 🌍</p>
+    </div>
+
+    <h2 id="endmsg"></h2>
+</section>
+
+<script>
+
+let heat = 25;
+let score = 0;
+
+/* START */
+function start(){
+    document.getElementById("step2").classList.remove("hidden");
+
+    document.getElementById("heat").style.width = heat + "%";
+    document.getElementById("life").style.width = "0%";
+}
+
+/* ACTION */
+function act(type){
+
+    let msg="";
+
+    if(type===1){msg="🌳 Good impact"; heat-=6;}
+    if(type===2){msg="🚫 Pollution rises"; heat+=10;}
+    if(type===3){msg="💧 Water saved"; heat-=4;}
+    if(type===4){msg="🚌 Clean transport"; heat-=5;}
+
+    document.getElementById("msg").innerText = msg;
+
+    heat = Math.max(0, Math.min(100, heat));
+
+    document.getElementById("heat").style.width = heat + "%";
+
+    checkEndings();
+}
+
+/* NEXT */
+function next(){
+    document.getElementById("step3").classList.remove("hidden");
+}
+
+/* QUIZ */
+function quiz(correct){
+    if(correct){
+        document.getElementById("quiz").innerText="✅ Correct!";
+        setTimeout(()=>document.getElementById("final").classList.remove("hidden"),800);
+    } else {
+        document.getElementById("quiz").innerText="❌ Try again!";
+    }
+}
+
+/* COOL EARTH */
+function cool(){
+    score++;
+    document.getElementById("score").innerText = score;
+
+    let lifeBar = document.getElementById("life");
+
+    let recovery = Math.min(score * 12, 100);
+    lifeBar.style.width = recovery + "%";
+
+    lifeBar.style.background =
+        recovery > 70 ? "cyan" :
+        recovery > 40 ? "limegreen" :
+        "green";
+
+    heat = Math.max(0, heat - 5);
+    document.getElementById("heat").style.width = heat + "%";
+
+    checkEndings();
+}
+
+/* ENDINGS */
+function checkEndings(){
+
+    if(heat >= 100){
+        alert("🔥 EARTH OVERHEATED!");
+        resetGame();
+    }
+
+    if(score >= 10){
+        document.body.style.background = "darkgreen";
+        document.getElementById("cert").classList.remove("hidden");
+        document.getElementById("endmsg").innerText =
+            "🌍 Earth Successfully Restored!";
+    }
+}
+
+/* RESET */
+function resetGame(){
+    heat = 25;
+    score = 0;
+
+    document.getElementById("heat").style.width = "25%";
+    document.getElementById("life").style.width = "0%";
+
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.add("hidden");
+    document.getElementById("final").classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
